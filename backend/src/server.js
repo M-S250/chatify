@@ -6,6 +6,7 @@ import path from 'path';
 
 import authRoutes  from "./route/auth.route.js";
 import messageRoutes  from "./route/message.routes.js";
+import { connectDB } from "./lib/db.js";
 
 dotenv.config();
 
@@ -14,6 +15,8 @@ const __dirname = path.resolve();
 
 
 const Port = process.env.Port || 3000;
+
+app.use(express.json())
 
 app.use("/api/auth" , authRoutes)
 app.use("/api/message" , messageRoutes)
@@ -26,5 +29,7 @@ if(process.env.Node_Env === "production"){
     })
 }
 
-app.listen(Port , ()=> console.log("Server running on port server: " + Port));
-
+app.listen(Port , ()=> {
+    console.log("Server running on port server: " + Port)
+    connectDB();
+})
